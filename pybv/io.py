@@ -147,13 +147,9 @@ def _write_vmrk_file(vmrk_fname, eeg_fname, events):
 
         if events is None or len(events) == 0:
             return
-
-        # Handle events
-        twidth = int(np.ceil(np.log10(np.max(events[:, 1]))))
         tformat = 'S{:>' + str(twidth) + '}'
 
         for ii, irow in enumerate(range(len(events)), start=2):
-            i_ix = events[irow, 0]
             i_val = events[irow, 1]
             print(r'Mk{}=Stimulus,{},{},1,0'
                   .format(ii, tformat.format(i_val), i_ix), file=fout)

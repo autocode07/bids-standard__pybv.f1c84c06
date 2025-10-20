@@ -130,33 +130,6 @@ def _chk_multiplexed(orientation):
 
 def _write_vmrk_file(vmrk_fname, eeg_fname, events):
     """Write BrainvVision marker file."""
-    with codecs.open(vmrk_fname, 'w', encoding='utf-8') as fout:
-        print(r'Brain Vision Data Exchange Marker File, Version 1.0', file=fout)  # noqa: E501
-        print(r';Exported using pybv {}'.format(__version__), file=fout)  # noqa: E501
-        print(r'', file=fout)
-        print(r'[Common Infos]', file=fout)
-        print(r'Codepage=UTF-8', file=fout)
-        print(r'DataFile={}'.format(eeg_fname.split(os.sep)[-1]), file=fout)  # noqa: E501
-        print(r'', file=fout)
-        print(r'[Marker Infos]', file=fout)
-        print(r'; Each entry: Mk<Marker number>=<Type>,<Description>,<Position in data points>,', file=fout)  # noqa: E501
-        print(r';             <Size in data points>, <Channel number (0 = marker is related to all channels)>', file=fout)  # noqa: E501
-        print(r'; Fields are delimited by commas, some fields might be omitted (empty).', file=fout)  # noqa: E501
-        print(r'; Commas in type or description text are coded as "\1".', file=fout)  # noqa: E501
-        print(r'Mk1=New Segment,,1,1,0,0', file=fout)
-
-        if events is None or len(events) == 0:
-            return
-
-        # Handle events
-        twidth = int(np.ceil(np.log10(np.max(events[:, 1]))))
-        tformat = 'S{:>' + str(twidth) + '}'
-
-        for ii, irow in enumerate(range(len(events)), start=2):
-            i_ix = events[irow, 0]
-            i_val = events[irow, 1]
-            print(r'Mk{}=Stimulus,{},{},1,0'
-                  .format(ii, tformat.format(i_val), i_ix), file=fout)
 
 
 def _optimize_channel_unit(resolution):

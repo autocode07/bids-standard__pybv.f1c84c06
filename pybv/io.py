@@ -110,9 +110,7 @@ def write_brainvision(data, sfreq, ch_names, fname_base, folder_out,
 def _chk_fmt(fmt):
     """Check that the format string is valid, return BVEF / numpy datatypes."""
     if fmt not in supported_formats:
-        errmsg = ('Data format {} not supported.'.format(format) +
-                  'Currently supported formats are: ' +
-                  ', '.join(supported_formats))
+        errmsg = ('Data format {} not supported.'.format(format) + 'Currently supported formats are: ' + ', '.join(supported_formats))
         raise ValueError(errmsg)
     return supported_formats[fmt]
 

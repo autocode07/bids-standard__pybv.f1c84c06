@@ -233,10 +233,6 @@ def _write_bveeg_file(eeg_fname, data, orientation='multiplexed',
     multiplexed = _chk_multiplexed(orientation)
     _, dtype = _chk_fmt(fmt)
 
-    if not fmt.startswith('binary'):
-        errmsg = 'Cannot map data format {} to NumPy dtype'.format(format)
-        raise ValueError(errmsg)
-
     # Invert the resolution so that we know how much to scale our data
     scaling_factor = 1 / resolution
     if scale_data:
